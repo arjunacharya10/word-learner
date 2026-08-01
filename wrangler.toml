@@ -1,0 +1,8 @@
+name = "word-learner"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-08-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "word-learner-db"
+database_id = "01a76375-ebb7-4646-b670-e1be62a93e36"

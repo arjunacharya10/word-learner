@@ -1,0 +1,361 @@
+:root {
+  --background-color: #0c0f0a;
+  --font-color: #baffc9;
+  --invert-font-color: #0c0f0a;
+  --primary-color: #ffb000;
+  --secondary-color: #6b8f71;
+  --error-color: #ff5f5f;
+  --block-background-color: #12160f;
+  --font-stack: 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', monospace;
+  --mono-font-stack: 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', monospace;
+  --page-width: 50em;
+}
+
+* {
+  scrollbar-color: var(--secondary-color) var(--background-color);
+}
+
+body {
+  min-height: 100vh;
+}
+
+#app {
+  max-width: var(--page-width);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  border-bottom: 1px solid var(--secondary-color);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+#auth-status {
+  font-size: 0.9rem;
+  color: var(--secondary-color);
+}
+
+#auth-status a {
+  color: var(--font-color);
+}
+
+#sync-status {
+  font-size: 0.8rem;
+  color: var(--secondary-color);
+  width: 100%;
+}
+
+header h1 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.cursor {
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+nav[aria-label='views'] {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+nav[aria-label='views'] button {
+  background: none;
+  border: 1px solid var(--secondary-color);
+  color: var(--font-color);
+  font-family: var(--mono-font-stack);
+  padding: 0.25rem 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+nav[aria-label='views'] button[aria-current='true'] {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+nav[aria-label='views'] button:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+section[id^='view-'] {
+  min-height: 40vh;
+}
+
+section[id^='view-']:focus {
+  outline: none;
+}
+
+.placeholder {
+  color: var(--secondary-color);
+}
+
+#lookup-form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono-font-stack);
+}
+
+#lookup-form label {
+  flex: none;
+  width: auto;
+  display: inline;
+  color: var(--primary-color);
+  white-space: nowrap;
+}
+
+#lookup-form input {
+  flex: 1;
+  background: var(--block-background-color);
+  border: 1px solid var(--secondary-color);
+  color: var(--font-color);
+  font-family: var(--mono-font-stack);
+  padding: 0.4rem 0.5rem;
+  /* iOS Safari auto-zooms the page when focusing an input with font-size < 16px. */
+  font-size: 16px;
+}
+
+#lookup-output {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.scrollback-line {
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  background: var(--block-background-color);
+  border-left: 2px solid var(--secondary-color);
+}
+
+.scrollback-line p {
+  margin: 0 0 0.25rem;
+}
+
+.scrollback-line strong {
+  color: var(--primary-color);
+}
+
+.scrollback-line .tag {
+  color: var(--secondary-color);
+  font-size: 0.85em;
+}
+
+.scrollback-line ol {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+
+#help-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  /* flex-start (not center): a centered panel taller than the viewport pushes its
+     top — including the close button — above y=0 with no way to scroll to it. */
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 10;
+  overflow-y: auto;
+}
+
+#help-overlay:not([hidden]) {
+  display: flex;
+}
+
+.help-panel {
+  position: relative;
+  background: var(--block-background-color);
+  border: 1px solid var(--primary-color);
+  padding: 1.5rem;
+  max-width: 30em;
+  width: 100%;
+}
+
+.help-panel h2 {
+  padding-right: 2rem;
+}
+
+.help-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.help-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.help-table td {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--secondary-color);
+}
+
+.help-keys {
+  color: var(--primary-color);
+  white-space: nowrap;
+  width: 1%;
+}
+
+.help-hint {
+  margin-top: 1rem;
+  color: var(--secondary-color);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#heatmap-container {
+  overflow-x: auto;
+  padding: 0.25rem 0.25rem 1rem;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  grid-auto-flow: column;
+  gap: 3px;
+  width: max-content;
+}
+
+.heatmap-cell {
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 1px solid var(--background-color);
+  background: var(--block-background-color);
+  cursor: pointer;
+}
+
+.heatmap-cell.level-1 {
+  background: color-mix(in srgb, var(--primary-color) 25%, var(--block-background-color));
+}
+.heatmap-cell.level-2 {
+  background: color-mix(in srgb, var(--primary-color) 50%, var(--block-background-color));
+}
+.heatmap-cell.level-3 {
+  background: color-mix(in srgb, var(--primary-color) 75%, var(--block-background-color));
+}
+.heatmap-cell.level-4 {
+  background: var(--primary-color);
+}
+
+.heatmap-cell:focus-visible {
+  outline: 2px solid var(--font-color);
+  outline-offset: 1px;
+}
+
+.quiz-def {
+  margin: 0 0 1rem;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 24em;
+}
+
+.quiz-option {
+  text-align: left;
+  background: var(--block-background-color);
+  border: 1px solid var(--secondary-color);
+  color: var(--font-color);
+  font-family: var(--mono-font-stack);
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.quiz-option:disabled {
+  cursor: default;
+}
+
+.quiz-option.correct {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.quiz-option.incorrect {
+  border-color: var(--error-color);
+  color: var(--error-color);
+}
+
+.quiz-feedback {
+  margin-top: 1rem;
+  color: var(--secondary-color);
+}
+
+.quiz-next {
+  margin-top: 0.75rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: var(--block-background-color);
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  font-family: var(--mono-font-stack);
+  cursor: pointer;
+}
+
+.pwa-toast {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--block-background-color);
+  border: 1px solid var(--primary-color);
+  color: var(--font-color);
+  font-family: var(--mono-font-stack);
+  padding: 0.6rem 1rem;
+  z-index: 20;
+}
+
+.pwa-toast button {
+  background: none;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+  font-family: var(--mono-font-stack);
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
